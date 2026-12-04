@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Colección Privada · MAXENDIA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Reached via Stripe's after-payment redirect. This is an unlisted page,
+       NOT real access control: anyone with the link can open it. -->
+  <main class="page">
+    <div style="width:100%">
+      <p class="eyebrow">MAXENDIA</p>
+      <h1><em>Bienvenida</em> · Welcome</h1>
+      <p>Gracias por unirte a la Colección Privada. · Thank you for joining the Private Collection.</p>
+      <div class="private-grid" id="grid"></div>
+    </div>
+  </main>
+  <script src="js/content.js"></script>
+  <script>
+    const g = document.getElementById("grid");
+    const list = (window.MODEL.premium.gallery || []);
+    const items = list.length ? list : Array.from({ length: 6 }, () => "");
+    items.forEach((src, i) => {
+      const d = document.createElement("div");
+      if (src) { const im = new Image(); im.src = src; im.loading = "lazy"; d.appendChild(im); }
+      else d.innerHTML = '<div class="ph"><span>Foto privada ' + String(i + 1).padStart(2, "0") + '</span></div>';
+      g.appendChild(d);
+    });
+  </script>
+</body>
+</html>

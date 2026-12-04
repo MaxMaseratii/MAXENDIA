@@ -141,6 +141,13 @@
     $("#contactLinks").innerHTML = links.join("");
     $("#year").textContent = new Date().getFullYear();
 
+    // Stripe test-mode ribbon
+    let rib = $("#testRibbon");
+    if (M.stripe && M.stripe.mode === "test") {
+      if (!rib) { rib = document.createElement("div"); rib.id = "testRibbon"; rib.className = "test-ribbon"; document.body.appendChild(rib); }
+      rib.textContent = lang === "es" ? "MODO PRUEBA · No se cobra dinero real" : "TEST MODE · No real charges";
+    } else if (rib) rib.remove();
+
     observe();
   }
 

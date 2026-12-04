@@ -75,6 +75,15 @@ window.MODEL = {
   /* Optional showreel. Put an .mp4 in images/ or leave "" to hide. */
   video: "",
 
+  /* STRIPE
+     Paste Stripe Payment Links (buy.stripe.com/...) into buyUrl / joinUrl.
+     While mode is "test", use TEST-mode links (they contain "test_") and a
+     "TEST MODE" ribbon shows on the site. Test card: 4242 4242 4242 4242.
+     After-payment redirects to set on each Payment Link in Stripe:
+       perfume  -> https://maxendia.com/gracias.html
+       premium  -> https://maxendia.com/privado.html   */
+  stripe: { mode: "test" },
+
   /* PERFUME LINE — her own fragrances.
      buyUrl: paste the checkout link (Stripe Payment Link, Whop, Shopify…).
      Empty buyUrl = button says "Próximamente / Coming soon".
@@ -119,6 +128,10 @@ window.MODEL = {
       { es: "Detrás de cámaras y backstage", en: "Behind the scenes and backstage" },
       { es: "Acceso anticipado a nuevos lanzamientos de perfume", en: "Early access to new perfume launches" },
     ],
+    /* Full photos shown on privado.html after payment.
+       Host them OUTSIDE this public repo (e.g. Cloudinary, Bunny, S3)
+       and paste their URLs here. */
+    gallery: [],
     previews: [
       "images/premium/preview-01.jpg",
       "images/premium/preview-02.jpg",
