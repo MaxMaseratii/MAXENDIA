@@ -245,7 +245,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .test-ribbon {
   position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 150;
   background: var(--clay); color: var(--ivory); padding: .5rem 1.1rem; border-radius: 99px;
-  font-size: .62rem; letter-spacing: .25em; text-transform: uppercase; box-shadow: 0 6px 24px rgba(0,0,0,.4);
+  font-size: .62rem; letter-spacing: .25em; text-transform: uppercase; box-shadow: 0 6px 24px rgba(0,0,0,.4); white-space: nowrap;
 }
 
 /* ---------- simple pages (gracias / privado) ---------- */
@@ -347,3 +347,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .backstage__grid figure:hover img { transform: scale(1.04); filter: none; }
 .backstage__grid figcaption { position: absolute; left: 1rem; bottom: .9rem; font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; }
 @media (max-width: 760px) { .backstage__grid { grid-template-columns: 1fr; height: auto; } .backstage__grid figure { aspect-ratio: 4/3; } }
+/* hero title when no name is set: longer words, smaller size */
+.hero__name.is-title { font-size: clamp(3rem, 10vw, 10rem); }
+.hero__tag:empty { display: none; }

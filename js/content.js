@@ -10,7 +10,12 @@
 
 window.MODEL = {
   /* TODO: real name. "first" is shown huge in the hero. */
-  name: { first: "NOMBRE", last: "APELLIDO" },
+  name: { first: "", last: "" },
+  /* Shown big in the hero while name is empty (2 lines, 2nd in gold italic) */
+  heroTitle: {
+    es: ["La nueva cara", "de México"],
+    en: ["The new face", "of Mexico"],
+  },
 
   /* TODO: confirm city */
   based: { es: "Ciudad de México", en: "Mexico City" },
@@ -100,7 +105,7 @@ window.MODEL = {
      Empty buyUrl = button says "Próximamente / Coming soon".
      Photos: images/perfume/<file>.jpg (square, bottle on plain background). */
   perfume: {
-    brand: "NOMBRE PARFUMS", /* TODO: real brand name */
+    brand: "MAXENDIA PARFUMS", /* TODO: confirm brand name */
     intro: {
       es: "Su propia línea de fragancias. Creada en México, pensada para el mundo.",
       en: "Her own fragrance line. Created in Mexico, made for the world.",
