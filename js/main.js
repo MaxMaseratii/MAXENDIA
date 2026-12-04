@@ -41,7 +41,7 @@
     const ph = () => { wrap.innerHTML = `<div class="ph"><span>${label || UI[lang].placeholder}</span></div>`; };
     if (!src) { ph(); return wrap; }
     const i = new Image();
-    i.loading = "lazy"; i.decoding = "async"; i.alt = M.name.first + " " + M.name.last;
+    i.loading = "lazy"; i.decoding = "async"; i.alt = (M.name.first + " " + M.name.last).trim() || "MAXENDIA";
     i.onerror = ph;
     i.src = src;
     wrap.appendChild(i);
@@ -54,10 +54,16 @@
     $$("[data-i18n]").forEach((el) => (el.textContent = UI[lang][el.dataset.i18n]));
     $$("[data-model]").forEach((el) => {
       const k = el.dataset.model;
-      el.textContent = k === "first" ? M.name.first : k === "last" ? M.name.last : t(get(k));
+      const hasName = !!(M.name.first || M.name.last);
+      const ht = (M.heroTitle && (M.heroTitle[lang] || M.heroTitle.es)) || ["", ""];
+      if (k === "first") el.textContent = hasName ? M.name.first : ht[0];
+      else if (k === "last") el.textContent = hasName ? M.name.last : ht[1];
+      else if (k === "tagline" && !hasName) el.textContent = "";
+      else el.textContent = t(get(k));
     });
     $$(".lang button").forEach((b) => b.classList.toggle("is-active", b.dataset.lang === lang));
-    document.title = `${M.name.first} ${M.name.last} · MAXENDIA`;
+    $(".hero__name").classList.toggle("is-title", !(M.name.first || M.name.last));
+    document.title = [M.name.first, M.name.last].join(" ").trim() ? `${M.name.first} ${M.name.last} · MAXENDIA` : "MAXENDIA · Model";
 
     // single images
     $$("img[data-src]").forEach((el) => {
