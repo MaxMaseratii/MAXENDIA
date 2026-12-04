@@ -12,7 +12,7 @@
       "digitals.title": "Digitales", "digitals.sub": "Sin retoque · Luz natural",
       "premium.title": "Colección Privada", "premium.lead": "Contenido exclusivo, solo para miembros.",
       "premium.join": "Acceder", "premium.note": "Pago seguro. Solo mayores de 18 años.",
-      "contact.eyebrow": "Booking y colaboraciones",
+      "contact.eyebrow": "Booking y colaboraciones", "backstage.title": "Detrás de cámaras",
       buy: "Comprar", add: "Añadir", soon: "Próximamente", photo: "Foto", placeholder: "Foto próximamente",
     },
     en: {
@@ -22,7 +22,7 @@
       "digitals.title": "Digitals", "digitals.sub": "Unretouched · Natural light",
       "premium.title": "Private Collection", "premium.lead": "Exclusive content, members only.",
       "premium.join": "Get access", "premium.note": "Secure payment. 18+ only.",
-      "contact.eyebrow": "Booking & collaborations",
+      "contact.eyebrow": "Booking & collaborations", "backstage.title": "Behind the scenes",
       buy: "Buy", add: "Add to bag", soon: "Coming soon", photo: "Photo", placeholder: "Photo coming soon",
     },
   };
@@ -64,6 +64,7 @@
       const src = get(el.dataset.src);
       const node = img(typeof src === "object" ? src.src : src, el.dataset.src === "hero" ? " " : "");
       node.dataset.srcKey = el.dataset.src;
+      if (el.dataset.src === "hero" && M.heroPosition) { const im = node.querySelector("img"); if (im) { im.style.objectPosition = M.heroPosition; im.loading = "eager"; } }
       el.replaceWith(node);
     });
 
@@ -100,6 +101,20 @@
       f.onclick = () => openLB(M.digitals.map((x) => ({ src: x.src, cap: t(x.caption) })), i);
       pol.appendChild(f);
     });
+
+    // backstage
+    const bs = $("#backstageGrid");
+    if (bs) {
+      bs.innerHTML = "";
+      (M.backstage || []).forEach((b, i) => {
+        const f = document.createElement("figure"); f.className = "reveal";
+        f.appendChild(img(b.src, t(b.caption)));
+        f.insertAdjacentHTML("beforeend", `<figcaption>${t(b.caption)}</figcaption>`);
+        f.onclick = () => openLB(M.backstage.map((x) => ({ src: x.src, cap: t(x.caption) })), i);
+        bs.appendChild(f);
+      });
+      $("#backstage").hidden = !(M.backstage || []).length;
+    }
 
     // video
     if (M.video) { $("#video").hidden = false; $("#reel").src = M.video; }

@@ -339,3 +339,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .dc-summary, .dc-form { padding: 1.6rem; }
   .dc-bagbtn { margin-right: .8rem; }
 }
+
+/* ---------- backstage ---------- */
+.backstage__grid { display: grid; grid-template-columns: 2.2fr 1fr; gap: clamp(.5rem, 1.2vw, 1.2rem); height: clamp(260px, 34vw, 520px); }
+.backstage__grid figure { position: relative; overflow: hidden; cursor: zoom-in; }
+.backstage__grid img { filter: grayscale(.25) contrast(1.05); transition: transform 1.2s var(--ease), filter .6s; }
+.backstage__grid figure:hover img { transform: scale(1.04); filter: none; }
+.backstage__grid figcaption { position: absolute; left: 1rem; bottom: .9rem; font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; }
+@media (max-width: 760px) { .backstage__grid { grid-template-columns: 1fr; height: auto; } .backstage__grid figure { aspect-ratio: 4/3; } }

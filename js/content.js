@@ -37,32 +37,41 @@ window.MODEL = {
     { label: { es: "Ojos", en: "Eyes" }, metric: { es: "Café", en: "Brown" } },
   ],
 
-  /* HERO: 1 tall photo (portrait, ~1600px wide works best) */
+  /* HERO: big opening photo. heroPosition moves the crop (x y). */
   hero: "images/hero.jpg",
+  heroPosition: "center 4%",
+
+  /* Photo next to the bio */
+  profileImg: "images/profile.jpg",
 
   /* PORTFOLIO: drop 01.jpg ... 12.jpg into images/portfolio/
      shape: "tall" | "wide" | "square" controls the grid tile */
   portfolio: [
     { src: "images/portfolio/01.jpg", shape: "tall",   caption: "Editorial" },
-    { src: "images/portfolio/02.jpg", shape: "square", caption: "Beauty" },
-    { src: "images/portfolio/03.jpg", shape: "tall",   caption: "Campaign" },
-    { src: "images/portfolio/04.jpg", shape: "wide",   caption: "Editorial" },
-    { src: "images/portfolio/05.jpg", shape: "tall",   caption: "Runway" },
-    { src: "images/portfolio/06.jpg", shape: "square", caption: "Beauty" },
-    { src: "images/portfolio/07.jpg", shape: "tall",   caption: "Editorial" },
-    { src: "images/portfolio/08.jpg", shape: "tall",   caption: "Campaign" },
-    { src: "images/portfolio/09.jpg", shape: "wide",   caption: "Editorial" },
-    { src: "images/portfolio/10.jpg", shape: "square", caption: "Beauty" },
-    { src: "images/portfolio/11.jpg", shape: "tall",   caption: "Runway" },
-    { src: "images/portfolio/12.jpg", shape: "tall",   caption: "Editorial" },
+    { src: "images/portfolio/02.jpg", shape: "tall",   caption: "Beauty" },
+    { src: "images/portfolio/03.jpg", shape: "tall",   caption: "Studio" },
+    { src: "images/portfolio/04.jpg", shape: "wide",   caption: "Black & White" },
+    { src: "images/portfolio/05.jpg", shape: "tall",   caption: "Studio" },
+    { src: "images/portfolio/06.jpg", shape: "tall",   caption: "Couture" },
+    { src: "images/portfolio/07.jpg", shape: "tall",   caption: "Studio" },
+    { src: "images/portfolio/08.jpg", shape: "wide",   caption: "Portrait" },
+    { src: "images/portfolio/09.jpg", shape: "wide",   caption: "Color" },
   ],
 
-  /* DIGITALS / POLAROIDS: natural, no makeup (agencies ask for these) */
+  /* OFF DUTY: personal, natural moments shown as polaroids */
+  digitalsTitle: { es: "Fuera de cámara", en: "Off duty" },
+  digitalsSub: { es: "Momentos personales", en: "Personal moments" },
   digitals: [
-    { src: "images/digitals/front.jpg",   caption: { es: "Frente", en: "Front" } },
-    { src: "images/digitals/profile.jpg", caption: { es: "Perfil", en: "Profile" } },
-    { src: "images/digitals/full.jpg",    caption: { es: "Cuerpo completo", en: "Full length" } },
-    { src: "images/digitals/smile.jpg",   caption: { es: "Sonrisa", en: "Smile" } },
+    { src: "images/digitals/01.jpg", caption: { es: "Ciudad de México", en: "Mexico City" } },
+    { src: "images/digitals/02.jpg", caption: { es: "Cumpleaños", en: "Birthday" } },
+    { src: "images/digitals/03.jpg", caption: { es: "Noche", en: "Night out" } },
+    { src: "images/digitals/04.jpg", caption: { es: "Flores", en: "Flowers" } },
+  ],
+
+  /* BACKSTAGE: behind-the-scenes shots (wide one first looks best) */
+  backstage: [
+    { src: "images/backstage/02.jpg", caption: { es: "En cámara", en: "On camera" } },
+    { src: "images/backstage/01.jpg", caption: { es: "En el set", en: "On set" } },
   ],
 
   /* TODO: real highlights (or delete lines). Keep it short. */
@@ -135,10 +144,10 @@ window.MODEL = {
        and paste their URLs here. */
     gallery: [],
     previews: [
-      "images/premium/preview-01.jpg",
-      "images/premium/preview-02.jpg",
-      "images/premium/preview-03.jpg",
-      "images/premium/preview-04.jpg",
+      "images/portfolio/05.jpg",
+      "images/portfolio/04.jpg",
+      "images/portfolio/07.jpg",
+      "images/portfolio/03.jpg",
     ],
   },
 

@@ -4,9 +4,11 @@ Drop photos here with **exactly these names** (JPG). Any missing file shows a go
 
 | File | What | Tip |
 |---|---|---|
-| `hero.jpg` | Big opening photo | Vertical or horizontal, at least 1600px wide, face in the upper half |
-| `portfolio/01.jpg` … `12.jpg` | Main book | Best editorial / campaign / runway shots |
-| `digitals/front.jpg`, `profile.jpg`, `full.jpg`, `smile.jpg` | Polaroids | No makeup, plain wall, natural light |
+| `hero.jpg` | Big opening photo (crop set by `heroPosition` in content.js) | Vertical or horizontal, at least 1600px wide, face in the upper half |
+| `portfolio/01.jpg` … `09.jpg` | Main book (add more lines in content.js) | Best editorial / campaign / runway shots |
+| `profile.jpg` | Photo next to the bio | |
+| `digitals/01.jpg` … `04.jpg` | "Off duty" polaroids | Personal, natural moments |
+| `backstage/01.jpg`, `02.jpg` | Behind the scenes | Wide shot works best first |
 | `perfume/01.jpg` … `03.jpg` | Perfume bottles | Square, bottle on a plain background |
 | `premium/preview-01.jpg` … `04.jpg` | Paid-gallery teaser | Shown **blurred**. Never put the full paid photos in this repo — it is public. |
 
