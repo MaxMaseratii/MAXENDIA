@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAXENDIA · Model</title>
+  <meta name="description" content="Portfolio oficial · Official portfolio — MAXENDIA" />
+  <meta property="og:title" content="MAXENDIA · Model" />
+  <meta property="og:image" content="images/hero.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo">MAXENDIA</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#portfolio" data-i18n="nav.portfolio">Portafolio</a>
+      <a href="#about" data-i18n="nav.about">Perfil</a>
+      <a href="#perfume" data-i18n="nav.perfume">Perfume</a>
+      <a href="#premium" data-i18n="nav.premium">Exclusivo</a>
+      <a href="#contact" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="es" class="is-active">ES</button><span>/</span><button data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <figure class="hero__img"><img data-src="hero" alt="" /></figure>
+    <div class="hero__veil"></div>
+    <div class="hero__text">
+      <p class="eyebrow reveal" data-model="based"></p>
+      <h1 class="hero__name">
+        <span class="line"><span data-model="first"></span></span>
+        <span class="line line--italic"><span data-model="last"></span></span>
+      </h1>
+      <p class="hero__tag reveal" data-model="tagline"></p>
+    </div>
+    <a href="#portfolio" class="hero__scroll" data-i18n="hero.scroll">Descubre</a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>EDITORIAL</span><span>·</span><span>RUNWAY</span><span>·</span><span>BEAUTY</span><span>·</span><span>CAMPAIGN</span><span>·</span><span>PARFUM</span><span>·</span><span>MÉXICO</span><span>·</span>
+      <span>EDITORIAL</span><span>·</span><span>RUNWAY</span><span>·</span><span>BEAUTY</span><span>·</span><span>CAMPAIGN</span><span>·</span><span>PARFUM</span><span>·</span><span>MÉXICO</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Measurements">
+    <div class="stats__grid" id="stats"></div>
+    <button class="unit-toggle" id="unitToggle">cm / in</button>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section" id="portfolio">
+    <header class="section__head reveal">
+      <span class="section__num">01</span>
+      <h2 data-i18n="portfolio.title">Portafolio</h2>
+    </header>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="about__img reveal"><img data-src="digitals.0" alt="" /></div>
+    <div class="about__text">
+      <header class="section__head reveal">
+        <span class="section__num">02</span>
+        <h2 data-i18n="about.title">Perfil</h2>
+      </header>
+      <p class="about__bio reveal" data-model="bio"></p>
+      <ul class="highlights reveal" id="highlights"></ul>
+    </div>
+  </section>
+
+  <!-- DIGITALS -->
+  <section class="section" id="digitals">
+    <header class="section__head reveal">
+      <span class="section__num">03</span>
+      <h2 data-i18n="digitals.title">Digitales</h2>
+      <p class="section__sub" data-i18n="digitals.sub">Sin retoque · Luz natural</p>
+    </header>
+    <div class="polaroids" id="polaroids"></div>
+  </section>
+
+  <!-- VIDEO (hidden if no video) -->
+  <section class="section video" id="video" hidden>
+    <video id="reel" muted loop playsinline autoplay></video>
+  </section>
+
+  <!-- PERFUME -->
+  <section class="section perfume" id="perfume">
+    <header class="section__head reveal">
+      <span class="section__num">04</span>
+      <h2><span data-model="perfume.brand"></span></h2>
+      <p class="section__sub" data-model="perfume.intro"></p>
+    </header>
+    <div class="products" id="products"></div>
+  </section>
+
+  <!-- PREMIUM -->
+  <section class="section premium" id="premium">
+    <div class="premium__previews" id="premiumPreviews"></div>
+    <div class="premium__card reveal">
+      <span class="section__num">05</span>
+      <h2 data-i18n="premium.title">Colección Privada</h2>
+      <p class="premium__lead" data-i18n="premium.lead">Contenido exclusivo, solo para miembros.</p>
+      <ul class="premium__perks" id="perks"></ul>
+      <p class="premium__price" data-model="premium.price"></p>
+      <a class="btn btn--gold" id="joinBtn" target="_blank" rel="noopener" data-i18n="premium.join">Acceder</a>
+      <p class="premium__note" data-i18n="premium.note">Pago seguro. Solo mayores de 18 años.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <p class="eyebrow" data-i18n="contact.eyebrow">Booking &amp; colaboraciones</p>
+    <a class="contact__mail" id="mail"></a>
+    <div class="contact__links" id="contactLinks"></div>
+  </section>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> MAXENDIA</span>
+    <span data-model="based"></span>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" aria-label="Close">×</button>
+    <button class="lightbox__prev" aria-label="Previous">‹</button>
+    <figure class="lightbox__fig"><img alt="" /><figcaption></figcaption></figure>
+    <button class="lightbox__next" aria-label="Next">›</button>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
