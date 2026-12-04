@@ -13,7 +13,7 @@
       "premium.title": "Colección Privada", "premium.lead": "Contenido exclusivo, solo para miembros.",
       "premium.join": "Acceder", "premium.note": "Pago seguro. Solo mayores de 18 años.",
       "contact.eyebrow": "Booking y colaboraciones",
-      buy: "Comprar", soon: "Próximamente", photo: "Foto", placeholder: "Foto próximamente",
+      buy: "Comprar", add: "Añadir", soon: "Próximamente", photo: "Foto", placeholder: "Foto próximamente",
     },
     en: {
       "nav.portfolio": "Portfolio", "nav.about": "Profile", "nav.perfume": "Perfume",
@@ -23,7 +23,7 @@
       "premium.title": "Private Collection", "premium.lead": "Exclusive content, members only.",
       "premium.join": "Get access", "premium.note": "Secure payment. 18+ only.",
       "contact.eyebrow": "Booking & collaborations",
-      buy: "Buy", soon: "Coming soon", photo: "Photo", placeholder: "Photo coming soon",
+      buy: "Buy", add: "Add to bag", soon: "Coming soon", photo: "Photo", placeholder: "Photo coming soon",
     },
   };
 
@@ -113,12 +113,14 @@
       im.appendChild(img(p.img, p.name));
       a.appendChild(im);
       const has = !!p.buyUrl;
+      const demo = !has && M.stripe && M.stripe.mode === "demo";
       a.insertAdjacentHTML("beforeend", `
         <h3>${p.name}</h3>
         <p class="product__notes">${t(p.notes)}</p>
         <div class="product__row">
           <span class="product__price">${p.price}<small>${p.size}</small></span>
-          <a class="btn ${has ? "" : "is-soon"}" ${has ? `href="${p.buyUrl}" target="_blank" rel="noopener"` : ""}>${has ? UI[lang].buy : UI[lang].soon}</a>
+          ${demo ? `<button class="btn js-add" data-i="${M.perfume.products.indexOf(p)}">${UI[lang].add}</button>`
+            : `<a class="btn ${has ? "" : "is-soon"}" ${has ? `href="${p.buyUrl}" target="_blank" rel="noopener"` : ""}>${has ? UI[lang].buy : UI[lang].soon}</a>`}
         </div>`);
       pr.appendChild(a);
     });
@@ -129,6 +131,7 @@
     $("#perks").innerHTML = M.premium.perks.map((p) => `<li>${t(p)}</li>`).join("");
     const jb = $("#joinBtn");
     if (M.premium.joinUrl) { jb.href = M.premium.joinUrl; jb.classList.remove("is-soon"); }
+    else if (M.stripe && M.stripe.mode === "demo") { jb.removeAttribute("href"); jb.classList.remove("is-soon"); jb.classList.add("js-join"); }
     else { jb.removeAttribute("href"); jb.classList.add("is-soon"); jb.textContent = UI[lang].soon; }
 
     // contact
@@ -143,11 +146,14 @@
 
     // Stripe test-mode ribbon
     let rib = $("#testRibbon");
-    if (M.stripe && M.stripe.mode === "test") {
+    if (M.stripe && (M.stripe.mode === "test" || M.stripe.mode === "demo")) {
       if (!rib) { rib = document.createElement("div"); rib.id = "testRibbon"; rib.className = "test-ribbon"; document.body.appendChild(rib); }
-      rib.textContent = lang === "es" ? "MODO PRUEBA · No se cobra dinero real" : "TEST MODE · No real charges";
+      rib.textContent = M.stripe.mode === "demo"
+        ? (lang === "es" ? "DEMO · Sin cobros reales" : "DEMO · No real charges")
+        : (lang === "es" ? "MODO PRUEBA · No se cobra dinero real" : "TEST MODE · No real charges");
     } else if (rib) rib.remove();
 
+    if (window.DemoCheckout) window.DemoCheckout.refresh(lang);
     observe();
   }
 

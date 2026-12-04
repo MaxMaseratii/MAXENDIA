@@ -77,12 +77,14 @@ window.MODEL = {
 
   /* STRIPE
      Paste Stripe Payment Links (buy.stripe.com/...) into buyUrl / joinUrl.
+     mode "demo": Buy buttons open a pretend cart + checkout (no money,
+     no Stripe account). Switch to "test" or "live" once real links exist.
      While mode is "test", use TEST-mode links (they contain "test_") and a
      "TEST MODE" ribbon shows on the site. Test card: 4242 4242 4242 4242.
      After-payment redirects to set on each Payment Link in Stripe:
        perfume  -> https://maxendia.com/gracias.html
        premium  -> https://maxendia.com/privado.html   */
-  stripe: { mode: "test" },
+  stripe: { mode: "demo" }, /* "demo" = visual mock checkout, no Stripe at all */
 
   /* PERFUME LINE — her own fragrances.
      buyUrl: paste the checkout link (Stripe Payment Link, Whop, Shopify…).
